@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Fibbl - Smart Personal Finance Dashboard for income, expenses, savings, bills, and EMI due alerts">
+  <meta name="theme-color" content="#0C1814">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Dashboard - Fibbl</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div class="due-banner hidden" id="dueAlertBanner">
+          <div>
+            <div class="fw-700" id="dueAlertTitle">Upcoming payments</div>
+            <div class="item-sub" id="dueAlertSub"></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenDueAlerts">Review &amp; Pay</button>
+        </div>
+
+        <section class="hero-split stagger">
+          <div class="stat-card hero">
+            <div class="flex justify-between items-center gap-2" style="flex-wrap:wrap">
+              <span class="stat-label">Total Net Balance</span>
+              <span class="stat-meta" id="statDebtMeta">Loading...</span>
+            </div>
+            <div class="display-balance" id="statTotalBalance">₹0.00</div>
+            <div class="networth-strip">
+              <span>Assets <strong id="nwAssets">₹0.00</strong></span>
+              <span>Liabilities <strong id="nwLiabilities">₹0.00</strong></span>
+              <span>Net Worth <strong id="nwTotal">₹0.00</strong></span>
+            </div>
+            <div class="flex gap-2" style="flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn btn-success btn-sm" id="btnQuickIncome">+ Add Income</button>
+              <button type="button" class="btn btn-secondary btn-sm" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.22)" id="btnQuickExpense">+ Add Expense</button>
+            </div>
+          </div>
+
+          <div class="card savings-ring-card">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <circle class="ring-track" cx="48" cy="48" r="39"></circle>
+                <circle class="ring-fill" id="savingsRingFill" cx="48" cy="48" r="39"></circle>
+              </svg>
+              <div class="ring-center">
+                <strong id="savingsRateValue">0%</strong>
+                <span>Saved</span>
+              </div>
+            </div>
+            <div style="min-width:0;flex:1">
+              <div class="card-title mb-2">Smart Savings Meter</div>
+              <p class="item-sub" id="savingsAdviceText" style="margin:0 0 8px">Add income to see your monthly savings plan.</p>
+              <div class="meta-line">
+                <span id="savingsGoalSummary">0 goals</span>
+                <span class="meta-sep">·</span>
+                <a href="./planning.html" class="link-underline">Set Goals</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-3 mb-4 stagger">
+          <div class="stat-card">
+            <div class="stat-label">This Month Income</div>
+            <div class="stat-value text-success" id="statIncome">₹0.00</div>
+            <div class="stat-meta">All recorded inflows</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">This Month Expense</div>
+            <div class="stat-value text-danger" id="statExpense">₹0.00</div>
+            <div class="stat-meta">Bills, EMIs &amp; daily spend</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Net Monthly Savings</div>
+            <div class="stat-value" id="statNet">₹0.00</div>
+            <div class="stat-meta">Income minus expenses</div>
+          </div>
+        </section>
+
+        <section class="mb-4">
+          <div class="preset-row" aria-label="Quick actions">
+            <button type="button" class="preset-btn" data-preset="bijli">+ Bijli / Electricity Bill</button>
+            <button type="button" class="preset-btn" data-preset="rent">+ House Rent</button>
+            <button type="button" class="preset-btn" data-preset="mobile">+ Mobile / Wi-Fi</button>
+            <button type="button" class="preset-btn" data-preset="grocery">+ Groceries</button>
+            <button type="button" class="preset-btn" data-preset="sip">+ SIP Saving</button>
+            <button type="button" class="preset-btn" data-preset="emi">Loan EMIs →</button>
+          </div>
+        </section>
+
+        <section class="grid grid-3 mb-4 stagger">
+          <div class="card grid-span-2">
+            <div class="card-header">
+              <h2 class="card-title">6-Month Income vs Expense</h2>
+              <a href="./reports.html" class="link-underline">Full Reports</a>
+            </div>
+            <div class="chart-box"><canvas id="cashflowChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Spending Mix</h2>
+            </div>
+            <div class="chart-box"><canvas id="categoryChart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="grid grid-3 stagger">
+          <div class="card grid-span-2">
+            <div class="card-header">
+              <h2 class="card-title">Recent Activity</h2>
+              <a href="./transactions.html" class="link-underline">View All</a>
+            </div>
+            <div id="recentTxnsList"></div>
+          </div>
+          <div class="flex" style="flex-direction:column;gap:18px">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Accounts</h2>
+                <a href="./accounts.html" class="link-underline">Manage</a>
+              </div>
+              <div id="dashboardAccountsList"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Due &amp; Upcoming</h2>
+                <a href="./bills-subscriptions.html" class="link-underline">Bills</a>
+              </div>
+              <div id="upcomingItemsList"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../config.js"></script>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/repository.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

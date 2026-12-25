@@ -3,7 +3,7 @@
  * Offline asset caching strategy for 100% offline static PWA
  */
 
-const CACHE_NAME = 'fibbl-local-v6.0.0';
+const CACHE_NAME = 'fibbl-local-v8.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -25,22 +25,11 @@ const ASSETS_TO_CACHE = [
   './pages/import.html',
   './pages/search.html',
   './assets/css/style.css',
-  './assets/vendor/bootstrap/css/bootstrap.min.css',
-  './assets/vendor/bootstrap/js/bootstrap.bundle.min.js',
-  './assets/vendor/fontawesome/css/all.min.css',
-  './assets/vendor/fontawesome/webfonts/fa-brands-400.ttf',
-  './assets/vendor/fontawesome/webfonts/fa-brands-400.woff2',
-  './assets/vendor/fontawesome/webfonts/fa-regular-400.ttf',
-  './assets/vendor/fontawesome/webfonts/fa-regular-400.woff2',
-  './assets/vendor/fontawesome/webfonts/fa-solid-900.ttf',
-  './assets/vendor/fontawesome/webfonts/fa-solid-900.woff2',
-  './assets/vendor/fontawesome/webfonts/fa-v4compatibility.ttf',
-  './assets/vendor/fontawesome/webfonts/fa-v4compatibility.woff2',
-  './assets/vendor/jquery/jquery.min.js',
-  './assets/vendor/chartjs/chart.umd.min.js',
   './assets/js/db.js',
   './assets/js/storage.js',
   './assets/js/repository.js',
+  './assets/js/charts.js',
+  './assets/js/notifications.js',
   './assets/js/app.js',
   './assets/js/dashboard.js',
   './assets/js/accounts.js',
@@ -70,41 +59,42 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => {
-      return Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', event => {
-  // Only cache GET requests for static assets
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
     caches.match(event.request).then(cached => {
-      if (cached) {
-        return cached;
-      }
+      if (cached) return cached;
       return fetch(event.request).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200 && event.request.url.startsWith(self.location.origin)) {
           const clone = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }
         return networkResponse;
-      }).catch(() => {
-        // Return cached page or fallback if network offline
-        return cached;
-      });
+      }).catch(() => cached);
+    })
+  );
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+      for (const client of clientList) {
+        if ('focus' in client) return client.focus();
+      }
+      if (clients.openWindow) return clients.openWindow('./pages/dashboard.html');
     })
   );
 });

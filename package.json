@@ -1,0 +1,20 @@
+{
+  "name": "fibbl",
+  "version": "2.0.0",
+  "description": "Fibbl - Smart Personal Finance Local-First PWA",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Fibbl static PWA ready')\"",
+    "lint": "node --check server.js && node --check config.js && node --check sw.js && for f in assets/js/*.js; do node --check \"$f\" || exit 1; done"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

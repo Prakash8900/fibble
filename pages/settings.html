@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C1814">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Settings - Fibbl</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <section class="grid grid-2 mb-4">
+          <div class="card">
+            <h2 class="card-title mb-3">Display Preferences</h2>
+            <form id="preferencesForm">
+              <div class="form-group">
+                <label class="form-label">Currency</label>
+                <select class="form-control" id="settingCurrency">
+                  <option value="INR">INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="AED">AED (د.إ)</option>
+                  <option value="SGD">SGD (S$)</option>
+                  <option value="AUD">AUD (A$)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date Format</label>
+                <select class="form-control" id="settingDateFormat">
+                  <option value="d/m/Y">DD/MM/YYYY</option>
+                  <option value="m/d/Y">MM/DD/YYYY</option>
+                  <option value="Y-m-d">YYYY-MM-DD</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Theme</label>
+                <select class="form-control" id="settingTheme">
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Preferences</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title mb-2">Local Backup &amp; Storage</h2>
+            <p class="item-sub mb-3" id="storageUsageText">Checking browser storage...</p>
+            <div class="flex gap-2 mb-3" style="flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="btnExportBackup">Export JSON Backup</button>
+              <button type="button" class="btn btn-secondary" id="btnImportBackup">Import JSON Backup</button>
+              <input type="file" id="restoreFileInput" accept=".json,application/json" class="hidden">
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnPersistStorage">Request Persistent Storage</button>
+          </div>
+        </section>
+
+        <div class="card mb-4" id="alerts">
+          <div class="card-header">
+            <h2 class="card-title">Smart Notification Rules</h2>
+            <div class="flex gap-2">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnTestNotifSettings">Test Alert</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnResetSnoozedSettings">Reset Snoozed</button>
+            </div>
+          </div>
+          <form id="notifRulesForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Alert Lead Time (before due date)</label>
+                <select class="form-control" id="notifLeadDays">
+                  <option value="1">1 day before</option>
+                  <option value="3">3 days before</option>
+                  <option value="7">7 days before</option>
+                  <option value="14">14 days before</option>
+                </select>
+              </div>
+              <div class="form-group" style="justify-content:center">
+                <label class="flex items-center gap-2" style="cursor:pointer;margin-top:20px">
+                  <input type="checkbox" id="notifSoundEnabled"> Play soft chime for urgent alerts
+                </label>
+              </div>
+            </div>
+            <div class="grid grid-2 mt-2 mb-3">
+              <label class="flex items-center gap-2" style="cursor:pointer"><input type="checkbox" id="notifBudgetAlerts"> Budget watch alerts (≥ 80% spent)</label>
+              <label class="flex items-center gap-2" style="cursor:pointer"><input type="checkbox" id="notifCardAlerts"> Credit card due &amp; high utilization alerts</label>
+              <label class="flex items-center gap-2" style="cursor:pointer"><input type="checkbox" id="notifGoalAlerts"> Financial goal target date reminders</label>
+              <label class="flex items-center gap-2" style="cursor:pointer"><input type="checkbox" id="notifPersonAlerts"> Persons ledger (Lena/Dena) open reminders</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Alert Rules</button>
+          </form>
+        </div>
+
+        <section class="grid grid-2">
+          <div class="card">
+            <h2 class="card-title mb-2">Google Drive Backup (Optional)</h2>
+            <p class="item-sub mb-3" id="gdriveStatusText">Checking configuration...</p>
+            <div class="flex gap-2" style="flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary" id="btnGdriveBackup">Cloud Backup</button>
+              <button type="button" class="btn btn-secondary" id="btnGdriveRestore">Cloud Restore</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:var(--danger)">
+            <h2 class="card-title text-danger mb-2">Danger Zone</h2>
+            <p class="item-sub mb-3">Delete all accounts, transactions, bills, loans, goals, settings, and offline caches from this device.</p>
+            <button type="button" class="btn btn-danger" id="btnDeleteAll">Delete All Local Data</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../config.js"></script>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/repository.js"></script>
+  <script src="../assets/js/googleDrive.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/settings-page.js"></script>
+</body>
+</html>

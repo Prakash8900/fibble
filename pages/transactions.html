@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C1814">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Transactions - Fibbl</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <p class="page-subtitle">Track income, expenses, and transfers grouped chronologically.</p>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">Export CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddTxn">+ Add Transaction</button>
+          </div>
+        </div>
+
+        <section class="grid grid-3 mb-3">
+          <div class="stat-card"><div class="stat-label">Filtered Income</div><div class="stat-value text-success" id="txnIncomeTotal">₹0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Filtered Expense</div><div class="stat-value text-danger" id="txnExpenseTotal">₹0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Net Total</div><div class="stat-value" id="txnNetTotal">₹0.00</div></div>
+        </section>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input class="form-control search-input" type="search" id="filterQuery" placeholder="Search description, category, notes...">
+            <select class="form-control" id="filterType">
+              <option value="all">All Types</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+              <option value="transfer">Transfer</option>
+            </select>
+            <select class="form-control" id="filterAccount"><option value="all">All Accounts</option></select>
+            <select class="form-control" id="filterCategory"><option value="all">All Categories</option></select>
+            <input class="form-control" type="month" id="filterMonth" title="Filter by month">
+          </div>
+          <div id="transactionsTimeline"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../config.js"></script>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/repository.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/transactions.js"></script>
+</body>
+</html>

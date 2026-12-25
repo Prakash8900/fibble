@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C1814">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Persons Ledger - Fibbl</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <p class="page-subtitle">Personal Lena / Dena ledger for money lent to or borrowed from others.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddPerson">+ Add Entry</button>
+        </div>
+        <section class="grid grid-3 mb-4">
+          <div class="stat-card"><div class="stat-label">To Receive (Lena)</div><div class="stat-value text-success" id="ledgerToReceive">₹0.00</div></div>
+          <div class="stat-card"><div class="stat-label">To Pay (Dena)</div><div class="stat-value text-danger" id="ledgerToPay">₹0.00</div></div>
+          <div class="stat-card"><div class="stat-label">Net Balance</div><div class="stat-value" id="ledgerNet">₹0.00</div></div>
+        </section>
+        <div class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Person</th><th>Type</th><th>Date</th><th>Total</th><th>Pending</th><th class="text-right">Actions</th></tr></thead>
+              <tbody id="personsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../config.js"></script>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/repository.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/persons.js"></script>
+</body>
+</html>

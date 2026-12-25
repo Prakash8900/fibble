@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0C1814">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" href="../assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <title>Search - Fibbl</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="appTopbar"></header>
+      <main class="page-content">
+        <div class="card mb-3">
+          <div class="flex items-center gap-3">
+            <input class="form-control" type="search" id="globalSearchInput" placeholder="Search transactions, accounts, bills, loans, persons, reminders..." style="flex:1;font-size:1rem;padding:12px 14px">
+            <span class="item-sub" id="searchCount">0 result(s)</span>
+          </div>
+        </div>
+        <div class="card">
+          <div id="searchResults">
+            <div class="empty-state"><h3>Search your local records</h3><p>Start typing above to search across all Fibbl modules offline.</p></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../config.js"></script>
+  <script src="../assets/js/db.js"></script>
+  <script src="../assets/js/storage.js"></script>
+  <script src="../assets/js/repository.js"></script>
+  <script src="../assets/js/notifications.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/search.js"></script>
+</body>
+</html>
